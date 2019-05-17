@@ -46,3 +46,48 @@ public class DatabaseReaderTest {
 }
 
 ````
+
+Another Example:
+
+````Java
+
+@Test
+public void
+givenRequestWithNoAcceptHeader_whenRequestIsExecuted_thenDefaultResponseContentTypeIsJson()
+  throws ClientProtocolException, IOException {
+  
+   // Given
+   String jsonMimeType = "application/json";
+   HttpUriRequest request = new HttpGet( "https://api.github.com/users/eugenp" );
+ 
+   // When
+   HttpResponse response = HttpClientBuilder.create().build().execute( request );
+ 
+   // Then
+   String mimeType = ContentType.getOrDefault(response.getEntity()).getMimeType();
+   assertEquals( jsonMimeType, mimeType );
+}
+
+````
+
+Another Example:
+
+````Java
+@Test
+public void
+  givenUserExists_whenUserInformationIsRetrieved_thenRetrievedResourceIsCorrect()
+  throws ClientProtocolException, IOException {
+  
+    // Given
+    HttpUriRequest request = new HttpGet( "https://api.github.com/users/eugenp" );
+ 
+    // When
+    HttpResponse response = HttpClientBuilder.create().build().execute( request );
+ 
+    // Then
+    GitHubUser resource = RetrieveUtil.retrieveResourceFromResponse(
+      response, GitHubUser.class);
+    assertThat( "eugenp", Matchers.is( resource.getLogin() ) );
+}
+
+````
